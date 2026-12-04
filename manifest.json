@@ -1,0 +1,15 @@
+{
+  "name": "Fichas de Nimb",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Abre o site Fichas de Nimb (Tormenta 20) dentro do Owlbear, sem precisar de outra aba.",
+  "author": "The-Antonic",
+  "icon": "https://the-antonic.github.io/fichas-de-nimb-owlbear/icon.svg",
+  "action": {
+    "title": "Fichas de Nimb",
+    "icon": "https://the-antonic.github.io/fichas-de-nimb-owlbear/icon.svg",
+    "popover": "https://the-antonic.github.io/fichas-de-nimb-owlbear/index.html",
+    "width": 300,
+    "height": 230
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichas de Nimb</title>
+<style>
+  :root {
+    --bg: #1f1b1d;
+    --text: #f1ecee;
+    --muted: #a8a0a4;
+    --accent: #d13235;   /* vermelho do Fichas de Nimb */
+    --alt: #3b3437;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+    border-top: 3px solid var(--accent);
+  }
+  h1 { margin: 0 0 4px; font-size: 16px; }
+  p { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+  button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 11px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.15); }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #mesa { background: var(--accent); }
+  #aba  { background: var(--alt); }
+  small { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+</style>
+</head>
+<body>
+  <h1>Fichas de Nimb</h1>
+  <p>Plataforma para Tormenta 20</p>
+  <button id="mesa">Abrir na mesa</button>
+  <button id="aba">Abrir em nova aba</button>
+  <small>Se a janela da mesa ficar em branco, o site não permite ser aberto aqui. Use a nova aba.</small>
+
+<script type="module">
+import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3";
+
+const URL_NIMB = "https://fichasdenimb.com.br/";
+const MODAL_ID = "com.fichasdenimb.owlbear/modal";
+
+// Nova aba: não depende do Owlbear, então funciona até abrindo o index.html direto no navegador.
+document.getElementById("aba").addEventListener("click", () => {
+  window.open(URL_NIMB, "_blank", "noopener");
+});
+
+// Modal: só funciona dentro do Owlbear.
+OBR.onReady(() => {
+  document.getElementById("mesa").addEventListener("click", async () => {
+    await OBR.modal.open({
+      id: MODAL_ID,
+      url: URL_NIMB,
+      width: 1100,
+      height: 700,
+      hideBackdrop: true
+    });
+  });
+});
+</script>
+</body>
+</html>
