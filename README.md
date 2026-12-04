@@ -52,13 +52,6 @@ Mesmo quando o modal carrega, os navegadores costumam separar o armazenamento de
 └── LICENSE
 ```
 
-## Publicar a sua própria cópia
-
-1. Faça um fork ou copie os arquivos para um repositório público.
-2. Em **Settings → Pages**, publique a branch `main` na pasta `/ (root)`.
-3. No `manifest.json`, troque `the-antonic` e `fichas-de-nimb-owlbear` pelo seu usuário e pelo nome do repositório nas três URLs.
-4. Use a URL do seu `manifest.json` para instalar no Owlbear.
-
 ## Créditos
 
 - Estrutura baseada no projeto [cris-owlbear](https://github.com/emixiszao/cris-owlbear), de emixiszao.
